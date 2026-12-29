@@ -4,12 +4,12 @@
    ===================================================================== */
 
 window.SOURCES = [
-  { id: "med-mid", label: "ميدترم ميديكل 24/11/2025", short: "ميدترم ميديكل 25", cls: "src-med-mid", desc: "امتحان الميدترم الكامل — برنامج Medical Informatics (د. نهى يحيى) — 30 سؤال MCQ + جراف وشجرة ومثلث consistency." },
-  { id: "cyb-mid", label: "ميدترم سايبر 20/04/2026", short: "ميدترم سايبر 26", cls: "src-cyb-mid", desc: "امتحان الميدترم الكامل — برنامج Cyber Security (د. نهى يحيى) — 30 سؤال MCQ + جراف + شجرة 4 مستويات." },
+  { id: "med-mid", label: "ميدترم ميديكل 24/11/2025", short: "ميدترم ميديكل 25", cls: "src-med-mid", desc: "امتحان الميدترم — برنامج Medical Informatics (د. نهى يحيى) — 27 سؤال MCQ (بعد حذف 3 أسئلة CSP الملغية) + جراف وشجرة ومثلث consistency." },
+  { id: "cyb-mid", label: "ميدترم سايبر 20/04/2026", short: "ميدترم سايبر 26", cls: "src-cyb-mid", desc: "امتحان الميدترم — برنامج Cyber Security (د. نهى يحيى) — 27 سؤال MCQ (بعد حذف 3 أسئلة CSP الملغية) + جراف + شجرة 4 مستويات." },
   { id: "fall-final", label: "فاينل حكومي 12/01/2025", short: "فاينل حكومي 25", cls: "src-fall-final", desc: "فاينل Fall 2024/2025 — جامعة بني سويف (د. نهى يحيى) — 4 أسئلة مقالية + 13 سؤال MCQ." },
   { id: "spring-final", label: "فاينل أهلية سايبر 03/06/2026", short: "فاينل أهلية 26", cls: "src-spring-final", desc: "فاينل Spring 2025/2026 CS361 — جامعة بني سويف الأهلية (د. نهى يحيى) — 40 سؤال MCQ + سؤالي مقالي." },
   { id: "pdf-quiz", label: "بنك PDF — Search, Agents & Games", short: "بنك أسئلة PDF", cls: "src-pdf", desc: "20 سؤال MCQ مع الإجابة النموذجية من ملف المراجعة المرفق." },
-  { id: "original", label: "سؤال مقترح — من إعداد الموقع", short: "سؤال مقترح", cls: "src-original", desc: "أسئلة إضافية لمحاكاة الفاينل تغطي باقي الأفكار المتوقعة (GA, CSP, Logic, Search, ML)." }
+  { id: "original", label: "سؤال مقترح — من إعداد الموقع", short: "سؤال مقترح", cls: "src-original", desc: "أسئلة إضافية لمحاكاة الفاينل (MCQ + مقالي) تغطي باقي الأفكار المتوقعة في المنهج المقرر (بدون CSP الملغية)." }
 ];
 
 window.TOPICS = [
@@ -18,7 +18,6 @@ window.TOPICS = [
   { id: "informed", label: "Informed Search & Heuristics" },
   { id: "local", label: "Local Search & Hill Climbing" },
   { id: "games", label: "Minimax & Alpha-Beta" },
-  { id: "csp", label: "CSP" },
   { id: "ga", label: "Genetic Algorithms" },
   { id: "logic", label: "Propositional Logic & Resolution" },
   { id: "ml", label: "ML Basics & Confusion Matrix" },
@@ -241,27 +240,6 @@ window.QUESTIONS = [
     explain: "نتتبع Alpha-Beta من الشمال لليمين:\n1) نخلص B = 1 ⇒ α عند A تبقى 1.\n2) ندخل C: نفحص H=7 (β=7 > 1، نكمّل)، I=8، J=9 ⇒ C=7 ⇒ α عند A تبقى 7.\n3) ندخل D (MIN): نفحص K=4 ⇒ β(D) = 4.\nالآن β(4) ≤ α(7) ⇒ نعمل Cutoff فوراً ونقصّ L و M!"
   },
   {
-    id: "med-27", type: "mcq", source: "med-mid", sourceRef: "ميدترم ميديكل 24/11/2025 — د. نهى | س27", topic: "csp",
-    stem: "---------- is the basic uninformed algorithm for solving CSPs.",
-    options: ["Backtracking search", "BFS", "Hill climbing search", "Iterative deepening"],
-    answer: 0,
-    explain: "الخوارزمية الأساسية غير الموجّهة لحل مسائل الـ CSP هي Backtracking Search (نوع من DFS بيفرّض قيمة لمتغير واحد في كل خطوة ويرجع لو حصل conflict)."
-  },
-  {
-    id: "med-28", type: "mcq", source: "med-mid", sourceRef: "ميدترم ميديكل 24/11/2025 — د. نهى | س28", topic: "csp",
-    stem: "You're solving the 8-Queens problem. Which of the following is an efficient technique to reduce the number of invalid states checked, especially when assigning a queen to a new row?",
-    options: ["Arc consistency", "Forward checking", "Minimum remaining values (MRV)", "All of them"],
-    answer: 3,
-    explain: "كل التقنيات دي (Arc Consistency, Forward Checking, MRV) بتقلل بشكل كبير عدد الحالات غير الصالحة اللي بنجربها في 8-Queens و CSP عموماً."
-  },
-  {
-    id: "med-29", type: "mcq", source: "med-mid", sourceRef: "ميدترم ميديكل 24/11/2025 — د. نهى | س29", topic: "csp",
-    stem: "In CSP, if you are choosing which variable to assign next, which heuristic would select the variable with the smallest domain size (fewest legal values left)?",
-    options: ["Arc consistency", "Forward checking", "Minimum remaining values (MRV)", "All of them"],
-    answer: 2,
-    explain: "الـ MRV (بيسمّوها Fail-First heuristic) بتختار المتغير اللي فاضل له أقل عدد قيم مسموح بها (smallest domain) عشان لو هيفشل يفشل بدري."
-  },
-  {
     id: "med-30", type: "mcq", source: "med-mid", sourceRef: "ميدترم ميديكل 24/11/2025 — د. نهى | س30", topic: "informed",
     stem: "Consider the search problem shown below, A is the start node and G is the goal node.\nThe heuristic function {h(A) = 4, h(B) = 3, h(G) = 0} is ...................",
     diagram: { fn: "consistencyGraph", args: [4, 3, 0], caption: "A→G (6), A→B (2), B→G (3) مع h(A)=4, h(B)=3, h(G)=0" },
@@ -475,27 +453,6 @@ window.QUESTIONS = [
     options: ["I", "H", "O", "D"],
     answer: 1,
     explain: "بعد ما خلّصنا فرع B=3، أصبحت α عند الجذر A = 3.\nلما دخلنا C (MIN) وقيمنا G = 0، أصبحت β عند C = 0.\nبما إن β(0) ≤ α(3) ⇒ نعمل cutoff ونقصّ الفرع التاني تحت C وهو H (ومعاه أوراقه P=4 و R=5)!"
-  },
-  {
-    id: "cyb-27", type: "mcq", source: "cyb-mid", sourceRef: "ميدترم سايبر 20/04/2026 — د. نهى | س27", topic: "csp",
-    stem: "---------- is the basic uninformed algorithm for solving CSPs.",
-    options: ["Backtracking search", "BFS", "Hill climbing search", "Iterative deepening"],
-    answer: 0,
-    explain: "سؤال مكرر نصاً: Backtracking search."
-  },
-  {
-    id: "cyb-28", type: "mcq", source: "cyb-mid", sourceRef: "ميدترم سايبر 20/04/2026 — د. نهى | س28", topic: "csp",
-    stem: "Which technique immediately removes values from the domains of unassigned variables that conflict with the current assignment?",
-    options: ["LCV", "MRV", "Degree heuristic", "Forward checking"],
-    answer: 3,
-    explain: "Forward Checking أول ما تعيّن قيمة لمتغير، بيدخل على الـ domains بتاع جيرانه اللي لسه متعينوش ويشطب القيم اللي بتتعارض معاها فوراً."
-  },
-  {
-    id: "cyb-29", type: "mcq", source: "cyb-mid", sourceRef: "ميدترم سايبر 20/04/2026 — د. نهى | س29", topic: "csp",
-    stem: "The heuristic that chooses the variable involved in the largest number of constraints with other unassigned variables is:",
-    options: ["LCV", "MRV", "Degree heuristic", "Forward checking"],
-    answer: 2,
-    explain: "الـ Degree Heuristic بتختار المتغير المرتبط بأكبر عدد قيود (constraints) مع متغيرات تانية لسه متعيّنتش — وبتُستخدم كتكسير تعادل بعد MRV!"
   },
   {
     id: "cyb-30", type: "mcq", source: "cyb-mid", sourceRef: "ميدترم سايبر 20/04/2026 — د. نهى | س30", topic: "informed",
@@ -1246,13 +1203,6 @@ F1 Score  = 2 × (P × R) / (P + R) = 2 × (0.875 × 0.9130) / (0.875 + 0.9130)
     options: ["Uniform-Cost Search", "Iterative Deepening Search (IDS)", "Greedy Best-First Search", "A* Graph Search"],
     answer: 1,
     explain: "IDS هو الخيار المفضّل لما مساحة البحث ضخمة والعمق غير معروف لأنه بيجمع بين الكمال والأمثلية بتاع BFS وذاكرة DFS الخطية O(bd)."
-  },
-  {
-    id: "orig-2", type: "mcq", source: "original", sourceRef: "سؤال مقترح — من إعداد الموقع (مُحاكاة فاينل)", topic: "csp",
-    stem: "In CSP value ordering, which heuristic prefers the value that rules out the fewest choices for neighboring variables?",
-    options: ["MRV (Minimum Remaining Values)", "Degree Heuristic", "LCV (Least Constraining Value)", "Arc Consistency (AC-3)"],
-    answer: 2,
-    explain: "لا تخلط بين ترتيب المتغيرات وترتيب القيم!\n• اختيار المتغير (Variable): MRV (أصغر domain) ثم Degree Heuristic (أكبر عدد قيود).\n• اختيار القيمة (Value): LCV (أقل قيمة تضيّق على الجيران — تسيب لهم أكبر مرونة)."
   },
   {
     id: "orig-3", type: "mcq", source: "original", sourceRef: "سؤال مقترح — من إعداد الموقع (مُحاكاة فاينل)", topic: "ga",
