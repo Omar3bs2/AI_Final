@@ -1065,6 +1065,24 @@ table.exam-table th {
   grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 16px;
 }
+.lectures-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.lecture-card h3 {
+  margin: 6px 0 10px;
+  font-size: 1.15rem;
+  font-family: "Inter", "Cairo", sans-serif;
+}
+.lecture-card ul {
+  margin: 0 0 12px;
+  padding-right: 18px;
+}
+.lecture-card li {
+  margin-bottom: 6px;
+  font-size: 0.93rem;
+}
 @media (max-width: 480px) { .tricks-grid { grid-template-columns: 1fr; } }
 
 .trick-card h4 { margin: 0 0 8px; font-size: 1.03rem; display: flex; align-items: center; gap: 7px; }
