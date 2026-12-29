@@ -26,6 +26,7 @@
         <button class="nav-tab" data-view="bank">بنك الأسئلة</button>
         <button class="nav-tab" data-view="mock">محاكاة الفاينل</button>
         <button class="nav-tab" data-view="essays">المقالي والتطبيقات</button>
+        <button class="nav-tab" data-view="lectures">ملخصات 1–8</button>
         <button class="nav-tab" data-view="tricks">تريكات د. نهى</button>
       </nav>
 
@@ -218,6 +219,17 @@
       <div id="essayList" class="question-list"></div>
     </section>
 
+    <!-- LECTURE NOTES (1–8, Lec 5 cancelled) -->
+    <section id="view-lectures" class="view">
+      <div class="page-head">
+        <div>
+          <h2>ملخصات المحاضرات السريعة (1 إلى 8)</h2>
+          <p class="muted">خلاصة نوتس الشيت الـ 61 صفحة في جداول ونقاط جاهزة للمراجعة السريعة قبل الامتحان (المحاضرة 5 ملغية).</p>
+        </div>
+      </div>
+      <div id="lecturesContainer" class="lectures-list"></div>
+    </section>
+
     <!-- DR. NOHA'S TRICKS & REVISION -->
     <section id="view-tricks" class="view">
       <div class="page-head">
@@ -288,6 +300,8 @@
 
   <script src="data/diagrams.js"></script>
   <script src="data/questions.js"></script>
+  <script src="data/extra_questions.js"></script>
+  <script src="data/lectures.js"></script>
   <script src="data/notes.js"></script>
   <script src="app.js"></script>
 </body>
