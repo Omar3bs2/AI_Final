@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مذاكرة الفاينل | Artificial Intelligence — د. نهى يحيى</title>
+  <meta name="description" content="بنك أسئلة وامتحانات تفاعلي لمادة الذكاء الاصطناعي (د. نهى يحيى) مع شرح وافكار وتريكات الامتحان ومحاكاة للفاينل (50% اختياري + 50% مقالي)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-logo" aria-hidden="true">AI</div>
+        <div class="brand-text">
+          <h1>AI Final Studio</h1>
+          <span>مراجعة وحل امتحانات د. نهى يحيى</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="الأقسام الرئيسية">
+        <button class="nav-tab active" data-view="dashboard">الرئيسية</button>
+        <button class="nav-tab" data-view="bank">بنك الأسئلة</button>
+        <button class="nav-tab" data-view="mock">محاكاة الفاينل</button>
+        <button class="nav-tab" data-view="essays">المقالي والتطبيقات</button>
+        <button class="nav-tab" data-view="tricks">تريكات د. نهى</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" title="تبديل الوضع الليلي/النهاري" aria-label="تبديل المظهر">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="hero-badge">📚 الفاينل: 50% اختياري (25 درجة) + 50% مقالي (25 درجة)</div>
+          <h2>كل أسئلة امتحانات د. نهى يحيى<br />في مكان واحد — جاهزة للحل والفهم</h2>
+          <p>
+            كل سؤال مُعلَّم بمصدره الأصلي (ميدترم أو فاينل أو بنك PDF أو سؤال مقترح)، ومعاه شرح مصري مبسّط، فكرة السؤال، التريكة اللي بتتكرر في الامتحان، ورسومات SVG واضحة لكل الجرافات والأشجار.
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" data-goto="bank">ابدأ حل بنك الأسئلة ←</button>
+            <button class="btn btn-secondary" data-goto="mock">🎯 جرّب امتحان فاينل كامل (50 درجة)</button>
+            <button class="btn btn-ghost" data-goto="tricks">⚡ تريكات د. نهى + الفرق بين Path و Expansion</button>
+          </div>
+        </div>
+        <div class="hero-stats" id="dashboardStats"></div>
+      </div>
+
+      <div class="alert-banner warning-banner">
+        <div class="alert-icon">💡</div>
+        <div>
+          <strong>أهم ملاحظة في امتحانات د. نهى (بتتكرر كتير!):</strong>
+          لو السؤال طلب <code>Expansion / Visit Order</code> اكتب <b>كل الـ nodes اللي دخلتها بالترتيب</b> حتى لو دخلت فرع ورجعت منه.
+          أما لو طلب <code>Final Path</code> فاكتب <b>المسار اللي وصلك للـ Goal بس</b>!
+          <button class="link-btn" data-goto="tricks">شوف المقارنة التفاعلية على الجراف ←</button>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3>المصادر المجمَّعة لحد دلوقتي</h3>
+        <span class="muted">اضغط على أي مصدر عشان تحل أسئلته مباشرة</span>
+      </div>
+      <div class="sources-grid" id="sourcesGrid"></div>
+
+      <div class="section-head">
+        <h3>تقدمك حسب الموضوع</h3>
+        <button class="btn btn-sm btn-ghost" id="resetProgressBtn">إعادة تصفير التقدم</button>
+      </div>
+      <div class="topics-grid" id="topicsProgressGrid"></div>
+
+      <div class="card info-card">
+        <h3>📌 ملاحظات مهمة قبل المذاكرة</h3>
+        <ul class="clean-list">
+          <li><strong>توزيع الدرجات:</strong> الامتحان 50% MCQ (ممكن 50 سؤال × 0.5 درجة = 25 درجة) + 50% مقالي (25 درجة: Minimax &amp; Alpha-Beta، Propositional Logic CNF &amp; Resolution، Confusion Matrix، KNN).</li>
+          <li><strong>محاضرة المراجعة:</strong> د. نهى عدّت من سؤال 18 إلى 22 مباشرة لأن الأسئلة اللي بينهم كانت على <b>المحاضرة الخامسة الملغية</b>.</li>
+          <li><strong>دقة التصحيح:</strong> تم التحقق رياضياً بالبرمجة من كل الجرافات وأشجار الألعاب (Minimax &amp; Alpha-Beta) ومعادلات الـ Consistency والـ Confusion Matrix والـ KNN — ولو في قلم رصاص محلول غلط في صورة امتحان قديم، هتلاقي تنبيه صريح بالحل الصح!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- QUESTION BANK -->
+    <section id="view-bank" class="view">
+      <div class="page-head">
+        <div>
+          <h2>بنك الأسئلة الكامل</h2>
+          <p class="muted" id="bankCountLabel">جارٍ تحميل الأسئلة...</p>
+        </div>
+        <div class="bank-quick-actions">
+          <button class="btn btn-sm btn-ghost" id="toggleAllAnswersBtn">إظهار/إخفاء كل الإجابات</button>
+          <button class="btn btn-sm btn-secondary" id="shuffleBankBtn">خلط الأسئلة 🔀</button>
+        </div>
+      </div>
+
+      <div class="filters-panel card">
+        <div class="filter-row">
+          <div class="filter-group grow">
+            <label for="searchInput">بحث في الأسئلة</label>
+            <input type="text" id="searchInput" placeholder="ابحث بـ A*, Minimax, PEAS, KNN, Precision, CNF..." />
+          </div>
+          <div class="filter-group">
+            <label for="sourceFilter">المصدر</label>
+            <select id="sourceFilter"></select>
+          </div>
+          <div class="filter-group">
+            <label for="topicFilter">الموضوع</label>
+            <select id="topicFilter"></select>
+          </div>
+          <div class="filter-group">
+            <label for="typeFilter">النوع</label>
+            <select id="typeFilter">
+              <option value="all">الكل (اختياري + مقالي)</option>
+              <option value="mcq">اختياري (MCQ)</option>
+              <option value="essay">مقالي (Essay)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="statusFilter">الحالة</label>
+            <select id="statusFilter">
+              <option value="all">الكل</option>
+              <option value="unsolved">لم تُحل بعد</option>
+              <option value="wrong">إجابات خاطئة (مراجعة)</option>
+              <option value="correct">إجابات صحيحة</option>
+              <option value="bookmarked">محفوظة ⭐</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-chips" id="activeFilterSummary"></div>
+      </div>
+
+      <div id="questionList" class="question-list"></div>
+    </section>
+
+    <!-- MOCK FINAL EXAM -->
+    <section id="view-mock" class="view">
+      <div id="mockSetup" class="card mock-setup">
+        <div class="hero-badge">🎯 محاكاة كاملة للفاينل</div>
+        <h2>اختبار تجريبي بنفس نظام امتحان د. نهى</h2>
+        <p class="muted">
+          <b>50 سؤال اختياري (25 درجة — 0.5 درجة لكل سؤال)</b> + <b>4 أسئلة مقالية تطبيقية (25 درجة)</b>.<br />
+          اختبر نفسك في أجواء الامتحان الحقيقي مع مؤقت زمني وتصحيح فوري ونظام مراجعة للأسئلة الصعبة!
+        </p>
+
+        <div class="mock-options-grid">
+          <label class="mock-option-card">
+            <input type="radio" name="mockMode" value="full" checked />
+            <strong>فاينل كامل (موصى به)</strong>
+            <span>50 اختياري (25 درجة) + 4 مقالي (25 درجة) — 120 دقيقة</span>
+          </label>
+          <label class="mock-option-card">
+            <input type="radio" name="mockMode" value="mcq50" />
+            <strong>ماراثون اختياري فقط</strong>
+            <span>50 سؤال اختياري (25 درجة) — 60 دقيقة</span>
+          </label>
+          <label class="mock-option-card">
+            <input type="radio" name="mockMode" value="quick20" />
+            <strong>كويز سريع</strong>
+            <span>20 سؤال اختياري عشوائي — 20 دقيقة</span>
+          </label>
+          <label class="mock-option-card">
+            <input type="radio" name="mockMode" value="realOnly" />
+            <strong>من امتحانات د. نهى فقط</strong>
+            <span>50 سؤال من الامتحانات الحقيقية السابقة فقط</span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-lg" id="startMockBtn">ابدأ الامتحان الآن 🚀</button>
+      </div>
+
+      <div id="mockActive" class="hidden">
+        <div class="mock-hud card">
+          <div class="hud-left">
+            <strong id="mockTitleLabel">محاكاة الفاينل</strong>
+            <span class="muted" id="mockProgressText">تم حل 0 / 50</span>
+          </div>
+          <div class="hud-timer" id="mockTimer">120:00</div>
+          <div class="hud-actions">
+            <button class="btn btn-sm btn-primary" id="submitMockBtn">تسليم الامتحان والتصحيح ✓</button>
+            <button class="btn btn-sm btn-ghost" id="exitMockBtn">إلغاء</button>
+          </div>
+        </div>
+
+        <div class="mock-progress-bar"><div id="mockProgressFill"></div></div>
+
+        <div id="mockResultBanner" class="hidden"></div>
+
+        <div class="mock-layout">
+          <div id="mockQuestionsContainer" class="question-list"></div>
+          <aside class="mock-palette card">
+            <h4>خريطة الأسئلة</h4>
+            <div class="palette-legend">
+              <span><i class="dot dot-solved"></i>محلول</span>
+              <span><i class="dot dot-flag"></i>مُعلَّم</span>
+              <span><i class="dot dot-right"></i>صح</span>
+              <span><i class="dot dot-wrong"></i>غلط</span>
+            </div>
+            <div id="mockPaletteGrid" class="palette-grid"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESSAYS & PRACTICAL LAB -->
+    <section id="view-essays" class="view">
+      <div class="page-head">
+        <div>
+          <h2>الأسئلة المقالية والتطبيقات العملية (50% من الفاينل)</h2>
+          <p class="muted">مساحة حل تفاعلية للـ Minimax &amp; Alpha-Beta، والـ Propositional Logic (CNF &amp; Resolution)، والـ Confusion Matrix، والـ KNN — مع مصحح أرقام تلقائي!</p>
+        </div>
+      </div>
+      <div id="essayList" class="question-list"></div>
+    </section>
+
+    <!-- DR. NOHA'S TRICKS & REVISION -->
+    <section id="view-tricks" class="view">
+      <div class="page-head">
+        <div>
+          <h2>تريكات د. نهى وأفكار الامتحانات المتكررة</h2>
+          <p class="muted">كل النقط اللي بتفرّق بين 95% و100% في الفاينل — مع محاكي تفاعلي لفرق Expansion Order و Final Path</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE EXPANSION vs FINAL PATH DEMO -->
+      <div class="card demo-card">
+        <div class="demo-header">
+          <div>
+            <span class="source-pill src-note">🔥 التريكة الذهبية — بتتكرر في كل ميدترم</span>
+            <h3>الفرق بين <code>Expansion / Visit Order</code> و <code>Final Path</code></h3>
+            <p class="muted">جرّب الخوارزميات على جراف <b>ميدترم ميديكل 24/11/2025</b> وشوف بعينك الخطوات خطوة بخطوة!</p>
+          </div>
+          <div class="demo-algo-tabs" id="demoAlgoTabs">
+            <button class="chip-btn active" data-algo="astar">A* Search</button>
+            <button class="chip-btn" data-algo="ucs">UCS</button>
+            <button class="chip-btn" data-algo="dfs">DFS</button>
+            <button class="chip-btn" data-algo="greedy">Greedy</button>
+          </div>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo-svg-wrap" id="demoGraphWrap"></div>
+          <div class="demo-info">
+            <div class="demo-controls">
+              <button class="btn btn-sm btn-secondary" id="demoPrevBtn">السابق</button>
+              <button class="btn btn-sm btn-primary" id="demoNextBtn">الخطوة التالية ←</button>
+              <button class="btn btn-sm btn-ghost" id="demoAllBtn">اعرض النتيجة كلها</button>
+              <button class="btn btn-sm btn-ghost" id="demoResetBtn">إعادة</button>
+            </div>
+            <div class="demo-step-box" id="demoStepDesc"></div>
+            <div class="demo-compare">
+              <div class="compare-box compare-visit">
+                <span>📌 Visit / Expansion Order</span>
+                <code id="demoVisitOrder">—</code>
+                <small>كل node دخلتها بالترتيب (حتى لو رجعت منها)</small>
+              </div>
+              <div class="compare-box compare-path">
+                <span>🎯 Final Path (Goal Path)</span>
+                <code id="demoFinalPath">—</code>
+                <small>المسار اللي وصلك للهدف G بس</small>
+              </div>
+            </div>
+            <div class="demo-frontier">
+              <strong>الـ Frontier الحالي:</strong>
+              <span id="demoFrontier" class="mono">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="tricksContainer" class="tricks-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>مُصمَّم خصيصاً للمراجعة النهائية لمادة Artificial Intelligence (د. نهى يحيى) — بالتوفيق يوم الخميس! 💪</p>
+      <p class="muted small">معلومة: تقدّمك وإجاباتك بتتحفظ تلقائياً على جهازك (LocalStorage).</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/diagrams.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="data/notes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
