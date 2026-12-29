@@ -108,6 +108,7 @@
     if (viewId === "dashboard") renderDashboard();
     if (viewId === "bank") renderBank();
     if (viewId === "essays") renderEssays();
+    if (viewId === "lectures") renderLectures();
     if (viewId === "tricks") renderTricks();
 
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -556,8 +557,8 @@
   function startMock() {
     const mode = document.querySelector('input[name="mockMode"]:checked').value;
     const allMcq = window.QUESTIONS.filter(q => q.type === "mcq");
-    const realMcq = allMcq.filter(q => ["med-mid","cyb-mid","fall-final","spring-final"].includes(q.source));
-    const realEssays = window.QUESTIONS.filter(q => q.type === "essay" && ["fall-final","spring-final"].includes(q.source));
+    const realMcq = allMcq.filter(q => ["med-mid","cyb-mid","cyb-nov26","fall-final","spring-final","rev-exam"].includes(q.source));
+    const realEssays = window.QUESTIONS.filter(q => q.type === "essay" && ["fall-final","spring-final","rev-exam","fall24-mid"].includes(q.source));
 
     let chosenMcq = [], chosenEssay = [], minutes = 60, title = "";
     if (mode === "full") {
@@ -731,6 +732,19 @@
     document.getElementById("demoVisitOrder").textContent = cur.visited.join(" → ");
     document.getElementById("demoFinalPath").textContent = cur.path ? trace.finalPath : "لسه ما وصلناش للـ Goal";
     document.getElementById("demoFrontier").textContent = cur.frontier;
+  }
+
+  function renderLectures() {
+    const el = document.getElementById("lecturesContainer");
+    if (!el || !window.LECTURE_NOTES) return;
+    el.innerHTML = window.LECTURE_NOTES.map(l => `
+      <div class="card lecture-card">
+        <span class="source-pill ${l.badgeCls}">${escapeHtml(l.num)}</span>
+        <h3>${escapeHtml(l.title)}</h3>
+        <ul>${l.points.map(p => `<li>${p}</li>`).join("")}</ul>
+        ${l.table || ""}
+      </div>
+    `).join("");
   }
 
   function renderTricks() {
