@@ -103,18 +103,6 @@ window.TRICK_CARDS = [
     </ul>`
   },
   {
-    badge: "CSP", badgeCls: "src-med-mid",
-    title: "🧩 اختصارات CSP السريعة",
-    formula: "Variable: MRV → Degree\nValue: LCV   |   Propagate: Forward Checking / AC-3",
-    body: `<ul>
-      <li><b>Backtracking Search:</b> الخوارزمية الأساسية غير الموجّهة لحل الـ CSP.</li>
-      <li><b>MRV:</b> يختار المتغير ذو أصغر domain (أقل قيم متبقية).</li>
-      <li><b>Degree Heuristic:</b> يختار المتغير المرتبط بأكبر عدد قيود مع متغيرات غير معيّنة.</li>
-      <li><b>LCV:</b> يختار القيمة اللي بتستبعد أقل خيارات من الجيران.</li>
-      <li><b>Forward Checking:</b> بيشطب القيم المتعارضة فوراً من domains المتغيرات المجاورة.</li>
-    </ul>`
-  },
-  {
     badge: "GA", badgeCls: "src-fall-final",
     title: "🧬 Genetic Algorithms (الترتيب والمصطلحات)",
     formula: "Fitness → Selection → Crossover → Mutation",
@@ -138,11 +126,11 @@ window.TRICK_CARDS = [
   },
   {
     badge: "معلومة محاضرة", badgeCls: "src-note",
-    title: "🚫 تنبيه المحاضرة الخامسة الملغية",
-    formula: "Revision Lecture: Q18  ⟶  Q22 (skipped Q19–Q21)",
+    title: "🚫 تنبيه المحاضرة الخامسة (CSP) الملغية",
+    formula: "Lecture 5 (CSP) = CANCELLED  |  Revision: Q18 ⟶ Q22",
     body: `<ul>
-      <li>في تسجيل محاضرة المراجعة د. نهى عدّت من سؤال 18 إلى 22 مباشرة لأن الأسئلة اللي في النص كانت على <b>المحاضرة الخامسة الملغية</b>.</li>
-      <li>ركز في المراجعة على: Agents/PEAS، Uninformed &amp; Informed Search، Local Search/Hill Climbing، Minimax/Alpha-Beta، CSP، GA، Propositional Logic/Resolution، ML Basics/Confusion Matrix، KNN.</li>
+      <li><b>محاضرة الـ CSP (المحاضرة الخامسة) ملغية تماماً!</b> تم حذف كل أسئلتها (س27–29 من الميدترمين وأي أسئلة إضافية عليها) وملخصاتها من الموقع.</li>
+      <li>ركز في المراجعة على: Agents/PEAS، Uninformed &amp; Informed Search، Local Search/Hill Climbing، Minimax/Alpha-Beta، GA، Propositional Logic/Resolution، ML Basics/Confusion Matrix، KNN.</li>
     </ul>`
   }
 ];
